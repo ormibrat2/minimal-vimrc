@@ -1,0 +1,35 @@
+# Documented profile for the minimal vimrc.
+# The .vimrc remains the source of truth; this file is checked in tests.
+version: 1
+profile: minimal
+settings:
+  number: true
+  relativenumber: false
+  expandtab: true
+  tabstop: 4
+  shiftwidth: 4
+  softtabstop: 4
+  autoindent: true
+  smartindent: true
+  wrap: true
+  linebreak: true
+  scrolloff: 4
+  updatetime: 300
+  timeoutlen: 500
+  undofile: true
+  nomodeline: true
+  background: dark
+filetypes:
+  - name: sh
+    shiftwidth: 4
+    expandtab: true
+  - name: yaml
+    shiftwidth: 2
+    expandtab: true
+  - name: json
+    shiftwidth: 2
+    expandtab: true
+hooks:
+  strip_trailing_whitespace: true
+  install_git_hooks: false
+  note: "Pair with a pre-commit trailing-whitespace check if desired."
