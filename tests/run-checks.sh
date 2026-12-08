@@ -31,6 +31,13 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 [ -f "$TMP_DIR/vimrc" ] || { printf 'installer did not create target\n' >&2; exit 1; }
 assert_line "$TMP_DIR/vimrc" 'set number'
 
+printf 'check: checker rejects incomplete file\n'
+printf 'set number\n' > "$TMP_DIR/incomplete.vimrc"
+if "$CHECK" "$TMP_DIR/incomplete.vimrc" >/dev/null 2>&1; then
+  printf 'checker accepted incomplete vimrc\n' >&2
+  exit 1
+fi
+
 printf 'check: profile labels\n'
 assert_contains "$PROFILE" 'profile: minimal'
 assert_contains "$PROFILE" 'strip_trailing_whitespace: true'
